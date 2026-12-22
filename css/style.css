@@ -1844,3 +1844,22 @@ body {
 .toast {
     background: rgba(255, 255, 255, 0.92);
 }
+
+/* Services dropdown */
+.nav-item.has-dropdown { position: relative; display: flex; align-items: center; }
+.has-dropdown > .nav-link { display: inline-flex; align-items: center; gap: 6px; }
+.dropdown-chevron { transition: transform var(--transition-fast); }
+.dropdown-menu { list-style: none; margin: 0; padding: 8px; position: absolute; top: 100%; left: 0; min-width: 270px; background: var(--bg-secondary); border: 1px solid var(--border-glass); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast); z-index: 1002; }
+.dropdown-menu::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+.has-dropdown:hover > .dropdown-menu, .has-dropdown:focus-within > .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.has-dropdown:hover .dropdown-chevron, .has-dropdown:focus-within .dropdown-chevron { transform: rotate(180deg); }
+.dropdown-link { display: block; padding: 10px 14px; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: var(--radius-sm); transition: all var(--transition-fast); }
+.dropdown-link:hover, .dropdown-link:focus-visible { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+.dropdown-all { margin-top: 4px; border-top: 1px solid var(--border-glass); border-radius: 0 0 var(--radius-sm) var(--radius-sm); color: var(--accent-cyan); }
+@media (max-width: 768px) {
+    .nav-item.has-dropdown { width: 100%; flex-direction: column; align-items: stretch; }
+    .has-dropdown > .nav-link .dropdown-chevron { display: none; }
+    .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; background: transparent; border: 0; box-shadow: none; min-width: 0; padding: 0 0 6px 14px; }
+    .dropdown-menu::before { display: none; }
+    .dropdown-link { padding: 8px 12px; font-size: 0.82rem; }
+}
