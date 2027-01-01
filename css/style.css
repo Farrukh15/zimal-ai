@@ -1863,3 +1863,9 @@ body {
     .dropdown-menu::before { display: none; }
     .dropdown-link { padding: 8px 12px; font-size: 0.82rem; }
 }
+
+/* Mobile: keep the burger at the right edge */
+@media (max-width: 768px) {
+    .nav-actions, .nav-container > .nav-toggle { margin-left: auto; padding-right: 0; }
+    .nav-container > .nav-toggle { padding: 8px; }
+}
